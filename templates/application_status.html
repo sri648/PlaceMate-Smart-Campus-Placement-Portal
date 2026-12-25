@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Application Status – PlaceMate{% endblock %}
+{% block content %}
+<section class="status-page">
+  <div class="container">
+    <div class="page-heading"><div><h1>Application Status</h1><p>Track the progress of your placement application.</p></div><span class="badge text-bg-primary">In progress</span></div>
+    <div class="row g-4"><div class="col-lg-8"><article class="panel"><div class="panel-body"><h2 class="h5 mb-4">Junior Software Engineer · NovaTech</h2><ol class="status-list"><li class="complete"><span class="status-dot"><i class="bi bi-check"></i></span><strong>Application submitted</strong><p>Completed</p></li><li class="complete"><span class="status-dot"><i class="bi bi-check"></i></span><strong>Profile reviewed</strong><p>Completed</p></li><li class="current"><span class="status-dot"></span><strong>Aptitude / technical round</strong><p>Scheduled — date pending</p></li><li><span class="status-dot"></span><strong>Interview</strong><p>Upcoming</p></li><li><span class="status-dot"></span><strong>Final decision</strong><p>Pending</p></li></ol></div></article></div><div class="col-lg-4"><aside class="panel"><div class="panel-body"><h2 class="h5">Application Summary</h2><p class="job-meta mb-2">Company: NovaTech</p><p class="job-meta mb-2">Role: Junior Software Engineer</p><p class="job-meta mb-2">Applied on: Sample date</p><p class="job-meta mb-0">Status: In progress</p></div></aside></div></div>
+  </div>
+</section>
+{% endblock %}

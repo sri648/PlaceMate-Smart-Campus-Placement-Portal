@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Jobs – PlaceMate{% endblock %}
+{% block content %}
+<section class="listing-page">
+  <div class="container">
+    <div class="page-heading"><div><h1>Explore Jobs</h1><p>Find opportunities that match your profile.</p></div></div>
+    <form class="filter-bar" id="jobFilters">
+      <input class="form-control" id="jobSearch" type="search" placeholder="Search role or company" aria-label="Search jobs">
+      <select class="form-select" id="jobLocation" aria-label="Filter location"><option value="">All locations</option><option>Bangalore</option><option>Hyderabad</option><option>Chennai</option></select>
+      <select class="form-select" id="jobType" aria-label="Filter job type"><option value="">All types</option><option>Full-time</option><option>Internship</option></select>
+      <select class="form-select" id="jobCategory" aria-label="Filter category"><option value="">All categories</option><option>Software</option><option>Data</option><option>Design</option></select>
+    </form>
+    <div id="jobResults">
+      <article class="job-card" data-location="Bangalore" data-type="Full-time" data-category="Software"><div class="job-card-header"><div class="d-flex align-items-center gap-3"><div class="company-badge"><i class="bi bi-building"></i></div><div><strong>NovaTech</strong><div class="job-meta">Bangalore · Full-time · Software</div></div></div><span class="badge text-bg-success">Open</span></div><h2>Junior Software Engineer</h2><p class="text-muted small">Python, Django and REST API fundamentals.</p><a class="btn btn-sm btn-primary" href="#">View Job</a></article>
+      <article class="job-card" data-location="Hyderabad" data-type="Full-time" data-category="Data"><div class="job-card-header"><div class="d-flex align-items-center gap-3"><div class="company-badge"><i class="bi bi-bar-chart"></i></div><div><strong>Aurora Labs</strong><div class="job-meta">Hyderabad · Full-time · Data</div></div></div><span class="badge text-bg-success">Open</span></div><h2>Data Analyst Trainee</h2><p class="text-muted small">SQL, dashboards and analytical reporting.</p><a class="btn btn-sm btn-primary" href="#">View Job</a></article>
+      <article class="job-card" data-location="Chennai" data-type="Internship" data-category="Design"><div class="job-card-header"><div class="d-flex align-items-center gap-3"><div class="company-badge"><i class="bi bi-vector-pen"></i></div><div><strong>CloudX</strong><div class="job-meta">Chennai · Internship · Design</div></div></div><span class="badge text-bg-success">Open</span></div><h2>UI/UX Design Intern</h2><p class="text-muted small">Wireframes, prototypes and usability testing.</p><a class="btn btn-sm btn-primary" href="#">View Job</a></article>
+    </div>
+  </div>
+</section>
+{% endblock %}
