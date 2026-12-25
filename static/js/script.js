@@ -1,68 +1,46 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const sidebar = document.querySelector("#adminSidebar");
-    const overlay = document.querySelector(".sidebar-overlay");
-    const openSidebar = function () {
-        if (!sidebar) return;
-        sidebar.classList.add("open");
-        if (overlay) overlay.classList.add("open");
-        document.body.classList.add("menu-open");
-    };
-    const closeSidebar = function () {
-        if (!sidebar) return;
-        sidebar.classList.remove("open");
-        if (overlay) overlay.classList.remove("open");
-        document.body.classList.remove("menu-open");
-    };
+    const menuToggle = document.querySelector("[data-mobile-menu='toggle']");
+    const navigation = document.querySelector("#primaryNavigation");
 
-    document.querySelectorAll("[data-sidebar-toggle]").forEach(function (button) {
-        button.addEventListener("click", openSidebar);
-    });
-    document.querySelectorAll("[data-sidebar-close]").forEach(function (button) {
-        button.addEventListener("click", closeSidebar);
-    });
-    window.addEventListener("resize", function () {
-        if (window.innerWidth >= 992) closeSidebar();
-    });
-
-    document.querySelectorAll(".nav-item-link").forEach(function (link) {
-        link.addEventListener("click", function () {
-            document.querySelectorAll(".nav-item-link").forEach(function (item) { item.classList.remove("active"); });
-            link.classList.add("active");
-            if (window.innerWidth < 992) closeSidebar();
+    if (menuToggle && navigation) {
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navigation.classList.toggle("show");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+            document.body.classList.toggle("menu-open", isOpen);
         });
-    });
-
-    document.querySelectorAll("[data-dropdown]").forEach(function (button) {
-        button.addEventListener("click", function (event) {
-            event.stopPropagation();
-            const target = document.getElementById(button.dataset.dropdown);
-            if (!target) return;
-            document.querySelectorAll(".topbar-dropdown.open").forEach(function (menu) {
-                if (menu !== target) menu.classList.remove("open");
+        navigation.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                if (window.innerWidth < 992) {
+                    navigation.classList.remove("show");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                    menuToggle.setAttribute("aria-label", "Open navigation");
+                    document.body.classList.remove("menu-open");
+                }
             });
-            target.classList.toggle("open");
-            button.setAttribute("aria-expanded", String(target.classList.contains("open")));
         });
-    });
-    document.addEventListener("click", function () {
-        document.querySelectorAll(".topbar-dropdown.open").forEach(function (menu) { menu.classList.remove("open"); });
-        document.querySelectorAll("[data-dropdown]").forEach(function (button) { button.setAttribute("aria-expanded", "false"); });
-    });
-
-    const darkButton = document.querySelector("[data-dark-mode]");
-    if (localStorage.getItem("placemate-theme") === "dark") document.body.classList.add("dark-mode");
-    if (darkButton) {
-        const syncDarkIcon = function () {
-            const icon = darkButton.querySelector("i");
-            if (icon) icon.className = document.body.classList.contains("dark-mode") ? "bi bi-sun" : "bi bi-moon";
-        };
-        syncDarkIcon();
-        darkButton.addEventListener("click", function () {
-            document.body.classList.toggle("dark-mode");
-            localStorage.setItem("placemate-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
-            syncDarkIcon();
+        window.addEventListener("resize", function () {
+            if (window.innerWidth >= 992) {
+                navigation.classList.remove("show");
+                document.body.classList.remove("menu-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            }
         });
     }
+
+    document.querySelectorAll('a[href^="#"], a[href*="#"]').forEach(function (anchor) {
+        anchor.addEventListener("click", function (event) {
+            const hashIndex = anchor.href.indexOf("#");
+            if (hashIndex < 0) return;
+            const targetId = anchor.href.substring(hashIndex);
+            if (targetId === "#") return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                event.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+    });
 
     const revealElements = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
@@ -79,46 +57,25 @@ document.addEventListener("DOMContentLoaded", function () {
         revealElements.forEach(function (element) { element.classList.add("is-visible"); });
     }
 
-    const quickModalElement = document.querySelector("#quickActionModal");
-    if (quickModalElement && window.bootstrap) {
-        const quickModal = new window.bootstrap.Modal(quickModalElement);
-        document.querySelectorAll("[data-quick-action]").forEach(function (button) {
-            button.addEventListener("click", function () {
-                const title = quickModalElement.querySelector("#quickActionTitle");
-                const message = quickModalElement.querySelector("#quickActionMessage");
-                if (title) title.textContent = button.dataset.quickAction || "Quick Action";
-                if (message) message.textContent = button.dataset.message || "This action is ready for Django integration.";
-                quickModal.show();
-            });
+    const backToTop = document.querySelector(".back-to-top");
+    if (backToTop) {
+        window.addEventListener("scroll", function () {
+            backToTop.classList.toggle("visible", window.scrollY > 450);
+        }, { passive: true });
+        backToTop.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
         });
     }
 
-    const searchOverlay = document.querySelector("#dashboardSearchOverlay");
-    const searchInput = document.querySelector("#dashboardSearchInput");
-    document.querySelectorAll("[data-dashboard-search]").forEach(function (button) {
-        button.addEventListener("click", function () {
-            if (!searchOverlay) return;
-            searchOverlay.classList.add("open");
-            searchOverlay.setAttribute("aria-hidden", "false");
-            if (searchInput) setTimeout(function () { searchInput.focus(); }, 50);
-        });
-    });
-    document.querySelectorAll("[data-search-close]").forEach(function (button) {
-        button.addEventListener("click", function () {
-            if (!searchOverlay) return;
-            searchOverlay.classList.remove("open");
-            searchOverlay.setAttribute("aria-hidden", "true");
-        });
-    });
-    if (searchOverlay) searchOverlay.addEventListener("click", function (event) {
-        if (event.target === searchOverlay) {
-            searchOverlay.classList.remove("open");
-            searchOverlay.setAttribute("aria-hidden", "true");
-        }
-    });
-
     document.querySelectorAll(".needs-validation").forEach(function (form) {
         form.addEventListener("submit", function (event) {
+            const password = form.querySelector("#registerPassword");
+            const confirmation = form.querySelector("#confirmPassword");
+            if (password && confirmation && password.value !== confirmation.value) {
+                confirmation.setCustomValidity("Passwords do not match.");
+            } else if (confirmation) {
+                confirmation.setCustomValidity("");
+            }
             if (!form.checkValidity()) {
                 event.preventDefault();
                 event.stopPropagation();
@@ -129,20 +86,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const jobSearch = document.querySelector("#jobSearch");
     const jobLocation = document.querySelector("#jobLocation");
-    const jobType = document.querySelector("#jobType");
     const jobCategory = document.querySelector("#jobCategory");
-    const jobCards = document.querySelectorAll("#jobResults .job-card");
+    const jobCards = document.querySelectorAll("#jobResults .job-row");
     function filterJobs() {
         const search = jobSearch ? jobSearch.value.trim().toLowerCase() : "";
         jobCards.forEach(function (card) {
             const textMatches = !search || card.textContent.toLowerCase().includes(search);
             const locationMatches = !jobLocation || !jobLocation.value || card.dataset.location === jobLocation.value;
-            const typeMatches = !jobType || !jobType.value || card.dataset.type === jobType.value;
             const categoryMatches = !jobCategory || !jobCategory.value || card.dataset.category === jobCategory.value;
-            card.hidden = !(textMatches && locationMatches && typeMatches && categoryMatches);
+            card.hidden = !(textMatches && locationMatches && categoryMatches);
         });
     }
-    [jobSearch, jobLocation, jobType, jobCategory].forEach(function (control) {
+    [jobSearch, jobLocation, jobCategory].forEach(function (control) {
         if (control) control.addEventListener(control.tagName === "INPUT" ? "input" : "change", filterJobs);
     });
+
+    const applyModalElement = document.querySelector("#applyModal");
+    if (applyModalElement && window.bootstrap) {
+        const applyModal = new window.bootstrap.Modal(applyModalElement);
+        document.querySelectorAll("[data-apply-action]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const title = applyModalElement.querySelector("#applyModalTitle");
+                const text = applyModalElement.querySelector("#applyModalText");
+                if (title) title.textContent = "Apply for " + button.dataset.applyAction;
+                if (text) text.textContent = "Your PlaceMate application workflow for " + button.dataset.applyAction + " is ready for Django integration.";
+                applyModal.show();
+            });
+        });
+    }
+
+    if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) setTimeout(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 100);
+    }
 });

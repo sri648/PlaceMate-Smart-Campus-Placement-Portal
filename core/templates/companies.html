@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Companies – PlaceMate{% endblock %}
+{% block content %}
+<section class="directory-preview company-preview"><div class="container"><div class="section-heading-row"><div><div class="section-kicker">Company directory</div><h2>Recruiting Companies</h2></div></div><p class="sample-data-label">Temporary sample company profiles pending database integration.</p><div class="company-grid">
+<article class="company-card"><div class="company-logo">TCS</div><div><h3>Tata Consultancy Services</h3><p>IT Services · Chennai</p><small>12 open roles</small></div><a href="{% url 'home' %}#job-listings">View Details</a></article>
+<article class="company-card"><div class="company-logo infosys">I</div><div><h3>Infosys</h3><p>Technology · Bengaluru</p><small>9 open roles</small></div><a href="{% url 'home' %}#job-listings">View Details</a></article>
+<article class="company-card"><div class="company-logo wipro">W</div><div><h3>Wipro</h3><p>IT Consulting · Hyderabad</p><small>7 open roles</small></div><a href="{% url 'home' %}#job-listings">View Details</a></article>
+</div></div></section>
+{% endblock %}

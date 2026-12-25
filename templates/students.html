@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Students – PlaceMate{% endblock %}
+{% block content %}
+<section class="directory-preview"><div class="container"><div class="section-heading-row"><div><div class="section-kicker">Student directory</div><h2>Students</h2></div></div><p class="sample-data-label">Temporary sample profiles pending database integration.</p><div class="student-grid">
+<article class="student-card"><div class="student-card-head"><img src="{% static 'core/images/student-avatar.png' %}" alt="Ananya R."><span class="eligible">Eligible</span></div><h3>Ananya R.</h3><p>CSE Department</p><div class="student-tags"><span>Python</span><span>Django</span><span>SQL</span></div><div class="student-meta"><span><small>CGPA</small><strong>9.2</strong></span><span><small>Applications</small><strong>5</strong></span></div><a class="profile-link" href="{% url 'home' %}#login">View Profile</a></article>
+<article class="student-card"><div class="student-card-head"><img src="{% static 'core/images/student-avatar.png' %}" alt="Karthik S."><span class="eligible">Eligible</span></div><h3>Karthik S.</h3><p>AI & Data Science</p><div class="student-tags"><span>SQL</span><span>Python</span><span>Tableau</span></div><div class="student-meta"><span><small>CGPA</small><strong>8.8</strong></span><span><small>Applications</small><strong>4</strong></span></div><a class="profile-link" href="{% url 'home' %}#login">View Profile</a></article>
+<article class="student-card"><div class="student-card-head"><img src="{% static 'core/images/student-avatar.png' %}" alt="Meera J."><span class="review">Review</span></div><h3>Meera J.</h3><p>Information Technology</p><div class="student-tags"><span>Figma</span><span>UI/UX</span><span>CSS</span></div><div class="student-meta"><span><small>CGPA</small><strong>8.6</strong></span><span><small>Applications</small><strong>3</strong></span></div><a class="profile-link" href="{% url 'home' %}#login">View Profile</a></article>
+</div></div></section>
+{% endblock %}

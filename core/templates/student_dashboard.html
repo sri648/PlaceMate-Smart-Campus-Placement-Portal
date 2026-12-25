@@ -4,7 +4,7 @@
 {% block content %}
 <section class="dashboard-page">
   <div class="container">
-    <div class="page-heading"><div><h1>Student Dashboard</h1><p>Manage your profile and placement journey.</p></div><a class="btn btn-primary" href="#">Browse Jobs</a></div>
+    <div class="page-heading"><div><h1>Student Dashboard</h1><p>Manage your profile and placement journey.</p></div><a class="btn btn-primary" href="{% url 'home' %}#job-listings">Browse Jobs</a></div>
     <div class="metric-row mb-4"><div class="metric"><strong>72%</strong><span>Profile strength</span></div><div class="metric"><strong>5</strong><span>Applications</span></div><div class="metric"><strong>12</strong><span>Eligible jobs</span></div></div>
     <div class="row g-4">
       <div class="col-lg-4">
@@ -13,8 +13,8 @@
       <div class="col-lg-8">
         <article class="panel mb-4"><div class="panel-body"><h2 class="h5">Skills</h2><span class="tag">Python</span><span class="tag">Django</span><span class="tag">SQL</span><span class="tag">Communication</span></div></article>
         <article class="panel"><div class="panel-body"><h2 class="h5 mb-3">Eligible Jobs</h2>
-          <div class="job-card"><div class="job-card-header"><div class="company-badge"><i class="bi bi-building"></i></div><span class="badge text-bg-success">Eligible</span></div><h2>Junior Software Engineer</h2><p class="job-meta">NovaTech · Bangalore · Full-time</p><a class="btn btn-sm btn-outline-primary" href="#">View Details</a></div>
-          <div class="job-card"><div class="job-card-header"><div class="company-badge"><i class="bi bi-bar-chart"></i></div><span class="badge text-bg-success">Eligible</span></div><h2>Data Analyst Trainee</h2><p class="job-meta">Aurora Labs · Hyderabad · Full-time</p><a class="btn btn-sm btn-outline-primary" href="#">View Details</a></div>
+          <div class="job-card"><div class="job-card-header"><div class="company-badge"><i class="bi bi-building"></i></div><span class="badge text-bg-success">Eligible</span></div><h2>Junior Software Engineer</h2><p class="job-meta">NovaTech · Bangalore · Full-time</p><a class="btn btn-sm btn-outline-primary" href="{% url 'home' %}#job-listings">View Details</a></div>
+          <div class="job-card"><div class="job-card-header"><div class="company-badge"><i class="bi bi-bar-chart"></i></div><span class="badge text-bg-success">Eligible</span></div><h2>Data Analyst Trainee</h2><p class="job-meta">Aurora Labs · Hyderabad · Full-time</p><a class="btn btn-sm btn-outline-primary" href="{% url 'home' %}#job-listings">View Details</a></div>
         </div></article>
       </div>
     </div>
