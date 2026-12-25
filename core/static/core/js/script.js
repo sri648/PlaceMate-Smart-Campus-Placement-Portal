@@ -28,6 +28,20 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    const navigationLinks = document.querySelectorAll("[data-nav-target]");
+    function setActiveNavigation(targetId) {
+        navigationLinks.forEach(function (link) {
+            link.classList.toggle("active", link.dataset.navTarget === targetId);
+        });
+    }
+    navigationLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+            setActiveNavigation(link.dataset.navTarget);
+        });
+    });
+    const initialTarget = window.location.hash ? window.location.hash.substring(1) : "home";
+    setActiveNavigation(initialTarget);
+
     document.querySelectorAll('a[href^="#"], a[href*="#"]').forEach(function (anchor) {
         anchor.addEventListener("click", function (event) {
             const hashIndex = anchor.href.indexOf("#");

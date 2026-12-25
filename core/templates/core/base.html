@@ -28,12 +28,12 @@
                 </button>
                 <div class="collapse navbar-collapse" id="primaryNavigation">
                     <ul class="navbar-nav public-nav-links mx-auto">
-                        <li><a class="nav-link active" href="{% url 'home' %}#home">Home</a></li>
-                        <li><a class="nav-link" href="{% url 'home' %}#students">Students</a></li>
-                        <li><a class="nav-link" href="{% url 'home' %}#companies">Companies</a></li>
-                        <li><a class="nav-link" href="{% url 'home' %}#jobs">Jobs</a></li>
-                        <li><a class="nav-link" href="{% url 'home' %}#features">Features</a></li>
-                        <li><a class="nav-link" href="{% url 'home' %}#about">About</a></li>
+                        <li><a class="nav-link active" data-nav-target="home" href="{% url 'home' %}#home">Home</a></li>
+                        <li><a class="nav-link" data-nav-target="students" href="{% url 'home' %}#students">Students</a></li>
+                        <li><a class="nav-link" data-nav-target="companies" href="{% url 'home' %}#companies">Companies</a></li>
+                        <li><a class="nav-link" data-nav-target="job-listings" href="{% url 'home' %}#job-listings">Jobs</a></li>
+                        <li><a class="nav-link" data-nav-target="features" href="{% url 'home' %}#features">Features</a></li>
+                        <li><a class="nav-link" data-nav-target="about" href="{% url 'home' %}#about">About</a></li>
                     </ul>
                     <div class="public-nav-actions">
                         <a class="btn sign-in-button" href="{% url 'home' %}#login">Sign In</a>
