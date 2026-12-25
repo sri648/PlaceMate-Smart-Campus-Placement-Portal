@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const jobSearch = document.querySelector("#jobSearch");
     const jobLocation = document.querySelector("#jobLocation");
     const jobCategory = document.querySelector("#jobCategory");
-    const jobCards = document.querySelectorAll("#jobResults .job-row");
+    const jobCards = document.querySelectorAll("#jobResults .job-row, #jobResults .job-card");
     function filterJobs() {
         const search = jobSearch ? jobSearch.value.trim().toLowerCase() : "";
         jobCards.forEach(function (card) {
@@ -99,6 +99,20 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     [jobSearch, jobLocation, jobCategory].forEach(function (control) {
         if (control) control.addEventListener(control.tagName === "INPUT" ? "input" : "change", filterJobs);
+    });
+
+    document.querySelectorAll("[data-image-action='apply']").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const existing = document.querySelector("#frontendActionNotice");
+            if (existing) existing.remove();
+            const notice = document.createElement("div");
+            notice.id = "frontendActionNotice";
+            notice.className = "frontend-action-notice";
+            notice.setAttribute("role", "status");
+            notice.textContent = "Application submission is ready for Django integration.";
+            document.body.appendChild(notice);
+            setTimeout(function () { notice.remove(); }, 4000);
+        });
     });
 
     const applyModalElement = document.querySelector("#applyModal");
