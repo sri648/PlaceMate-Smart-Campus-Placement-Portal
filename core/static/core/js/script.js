@@ -42,6 +42,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const initialTarget = window.location.hash ? window.location.hash.substring(1) : "home";
     setActiveNavigation(initialTarget);
 
+    const sections = document.querySelectorAll("#home,#students,#companies,#jobs,#features,#about");
+    if ("IntersectionObserver" in window && sections.length) {
+        const sectionObserver = new IntersectionObserver(function (entries) {
+            const visible = entries
+                .filter(function (entry) { return entry.isIntersecting; })
+                .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+            if (visible.length) setActiveNavigation(visible[0].target.id);
+        }, { rootMargin: "-20% 0px -55% 0px", threshold: [0.05, 0.2, 0.4] });
+        sections.forEach(function (section) { sectionObserver.observe(section); });
+    }
+
     document.querySelectorAll('a[href^="#"], a[href*="#"]').forEach(function (anchor) {
         anchor.addEventListener("click", function (event) {
             const hashIndex = anchor.href.indexOf("#");
