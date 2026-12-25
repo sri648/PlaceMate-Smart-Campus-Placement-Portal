@@ -1,138 +1,148 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const menuToggle = document.querySelector("[data-mobile-menu='toggle']");
-    const navigation = document.querySelector("#primaryNavigation");
+    const sidebar = document.querySelector("#adminSidebar");
+    const overlay = document.querySelector(".sidebar-overlay");
+    const openSidebar = function () {
+        if (!sidebar) return;
+        sidebar.classList.add("open");
+        if (overlay) overlay.classList.add("open");
+        document.body.classList.add("menu-open");
+    };
+    const closeSidebar = function () {
+        if (!sidebar) return;
+        sidebar.classList.remove("open");
+        if (overlay) overlay.classList.remove("open");
+        document.body.classList.remove("menu-open");
+    };
 
-    if (menuToggle && navigation) {
-        menuToggle.addEventListener("click", function () {
-            const isOpen = navigation.classList.toggle("show");
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-            document.body.classList.toggle("menu-open", isOpen);
+    document.querySelectorAll("[data-sidebar-toggle]").forEach(function (button) {
+        button.addEventListener("click", openSidebar);
+    });
+    document.querySelectorAll("[data-sidebar-close]").forEach(function (button) {
+        button.addEventListener("click", closeSidebar);
+    });
+    window.addEventListener("resize", function () {
+        if (window.innerWidth >= 992) closeSidebar();
+    });
+
+    document.querySelectorAll(".nav-item-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+            document.querySelectorAll(".nav-item-link").forEach(function (item) { item.classList.remove("active"); });
+            link.classList.add("active");
+            if (window.innerWidth < 992) closeSidebar();
         });
+    });
 
-        navigation.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                if (window.innerWidth < 992) {
-                    navigation.classList.remove("show");
-                    menuToggle.setAttribute("aria-expanded", "false");
-                    menuToggle.setAttribute("aria-label", "Open navigation");
-                    document.body.classList.remove("menu-open");
-                }
+    document.querySelectorAll("[data-dropdown]").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            event.stopPropagation();
+            const target = document.getElementById(button.dataset.dropdown);
+            if (!target) return;
+            document.querySelectorAll(".topbar-dropdown.open").forEach(function (menu) {
+                if (menu !== target) menu.classList.remove("open");
             });
+            target.classList.toggle("open");
+            button.setAttribute("aria-expanded", String(target.classList.contains("open")));
         });
+    });
+    document.addEventListener("click", function () {
+        document.querySelectorAll(".topbar-dropdown.open").forEach(function (menu) { menu.classList.remove("open"); });
+        document.querySelectorAll("[data-dropdown]").forEach(function (button) { button.setAttribute("aria-expanded", "false"); });
+    });
 
-        window.addEventListener("resize", function () {
-            if (window.innerWidth >= 992) {
-                navigation.classList.remove("show");
-                document.body.classList.remove("menu-open");
-                menuToggle.setAttribute("aria-expanded", "false");
-            }
+    const darkButton = document.querySelector("[data-dark-mode]");
+    if (localStorage.getItem("placemate-theme") === "dark") document.body.classList.add("dark-mode");
+    if (darkButton) {
+        const syncDarkIcon = function () {
+            const icon = darkButton.querySelector("i");
+            if (icon) icon.className = document.body.classList.contains("dark-mode") ? "bi bi-sun" : "bi bi-moon";
+        };
+        syncDarkIcon();
+        darkButton.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+            localStorage.setItem("placemate-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+            syncDarkIcon();
         });
     }
 
     const revealElements = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(function (entries, revealObserver) {
+        const observer = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("is-visible");
-                    revealObserver.unobserve(entry.target);
+                    observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
-
-        revealElements.forEach(function (element) {
-            observer.observe(element);
-        });
+        }, { threshold: 0.08 });
+        revealElements.forEach(function (element) { observer.observe(element); });
     } else {
-        revealElements.forEach(function (element) {
-            element.classList.add("is-visible");
+        revealElements.forEach(function (element) { element.classList.add("is-visible"); });
+    }
+
+    const quickModalElement = document.querySelector("#quickActionModal");
+    if (quickModalElement && window.bootstrap) {
+        const quickModal = new window.bootstrap.Modal(quickModalElement);
+        document.querySelectorAll("[data-quick-action]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const title = quickModalElement.querySelector("#quickActionTitle");
+                const message = quickModalElement.querySelector("#quickActionMessage");
+                if (title) title.textContent = button.dataset.quickAction || "Quick Action";
+                if (message) message.textContent = button.dataset.message || "This action is ready for Django integration.";
+                quickModal.show();
+            });
         });
     }
 
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-        anchor.addEventListener("click", function (event) {
-            const targetId = anchor.getAttribute("href");
-            if (!targetId || targetId === "#") return;
+    const searchOverlay = document.querySelector("#dashboardSearchOverlay");
+    const searchInput = document.querySelector("#dashboardSearchInput");
+    document.querySelectorAll("[data-dashboard-search]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            if (!searchOverlay) return;
+            searchOverlay.classList.add("open");
+            searchOverlay.setAttribute("aria-hidden", "false");
+            if (searchInput) setTimeout(function () { searchInput.focus(); }, 50);
+        });
+    });
+    document.querySelectorAll("[data-search-close]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            if (!searchOverlay) return;
+            searchOverlay.classList.remove("open");
+            searchOverlay.setAttribute("aria-hidden", "true");
+        });
+    });
+    if (searchOverlay) searchOverlay.addEventListener("click", function (event) {
+        if (event.target === searchOverlay) {
+            searchOverlay.classList.remove("open");
+            searchOverlay.setAttribute("aria-hidden", "true");
+        }
+    });
 
-            const target = document.querySelector(targetId);
-            if (target) {
+    document.querySelectorAll(".needs-validation").forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+            if (!form.checkValidity()) {
                 event.preventDefault();
-                target.scrollIntoView({ behavior: "smooth", block: "start" });
+                event.stopPropagation();
             }
+            form.classList.add("was-validated");
         });
     });
 
-    const backToTop = document.querySelector(".back-to-top");
-    if (backToTop) {
-        window.addEventListener("scroll", function () {
-            backToTop.classList.toggle("visible", window.scrollY > 450);
-        }, { passive: true });
-
-        backToTop.addEventListener("click", function () {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+    const jobSearch = document.querySelector("#jobSearch");
+    const jobLocation = document.querySelector("#jobLocation");
+    const jobType = document.querySelector("#jobType");
+    const jobCategory = document.querySelector("#jobCategory");
+    const jobCards = document.querySelectorAll("#jobResults .job-card");
+    function filterJobs() {
+        const search = jobSearch ? jobSearch.value.trim().toLowerCase() : "";
+        jobCards.forEach(function (card) {
+            const textMatches = !search || card.textContent.toLowerCase().includes(search);
+            const locationMatches = !jobLocation || !jobLocation.value || card.dataset.location === jobLocation.value;
+            const typeMatches = !jobType || !jobType.value || card.dataset.type === jobType.value;
+            const categoryMatches = !jobCategory || !jobCategory.value || card.dataset.category === jobCategory.value;
+            card.hidden = !(textMatches && locationMatches && typeMatches && categoryMatches);
         });
     }
-
-    const imageActionModalElement = document.querySelector("#imageActionModal");
-    if (imageActionModalElement && window.bootstrap) {
-        const imageActionModal = new window.bootstrap.Modal(imageActionModalElement);
-        const modalTitle = imageActionModalElement.querySelector("#imageActionModalTitle");
-        const modalContent = imageActionModalElement.querySelector("#imageActionModalContent");
-
-        const openImageAction = function (action) {
-            if (!action) return;
-            modalTitle.textContent = action.dataset.title || "PlaceMate Details";
-            modalContent.textContent = action.dataset.content || "Explore more placement opportunities.";
-            imageActionModal.show();
-        };
-
-        document.querySelectorAll("[data-image-action]").forEach(function (action) {
-            action.addEventListener("click", function () {
-                openImageAction(action);
-            });
-
-            if (action.classList.contains("company-action-card")) {
-                action.addEventListener("keydown", function (event) {
-                    if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        openImageAction(action);
-                    }
-                });
-            }
-
-            document.querySelectorAll(".needs-validation").forEach(function (form) {
-                form.addEventListener("submit", function (event) {
-                    if (!form.checkValidity()) {
-                        event.preventDefault();
-                        event.stopPropagation();
-                    }
-                    form.classList.add("was-validated");
-                });
-            });
-
-            const jobSearch = document.querySelector("#jobSearch");
-            const jobLocation = document.querySelector("#jobLocation");
-            const jobType = document.querySelector("#jobType");
-            const jobCategory = document.querySelector("#jobCategory");
-            const jobCards = document.querySelectorAll("#jobResults .job-card");
-
-            function filterJobs() {
-                const search = jobSearch ? jobSearch.value.trim().toLowerCase() : "";
-                jobCards.forEach(function (card) {
-                    const textMatches = !search || card.textContent.toLowerCase().includes(search);
-                    const locationMatches = !jobLocation || !jobLocation.value || card.dataset.location === jobLocation.value;
-                    const typeMatches = !jobType || !jobType.value || card.dataset.type === jobType.value;
-                    const categoryMatches = !jobCategory || !jobCategory.value || card.dataset.category === jobCategory.value;
-                    card.hidden = !(textMatches && locationMatches && typeMatches && categoryMatches);
-                });
-            }
-
-            [jobSearch, jobLocation, jobType, jobCategory].forEach(function (control) {
-                if (control) {
-                    control.addEventListener(control.tagName === "INPUT" ? "input" : "change", filterJobs);
-                }
-            });
-        });
-    }
+    [jobSearch, jobLocation, jobType, jobCategory].forEach(function (control) {
+        if (control) control.addEventListener(control.tagName === "INPUT" ? "input" : "change", filterJobs);
+    });
 });

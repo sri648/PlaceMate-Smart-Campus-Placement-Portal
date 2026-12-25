@@ -1,409 +1,139 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}PlaceMate – Your Career Journey Starts Here{% endblock %}
+{% block title %}PlaceMate – Admin Dashboard{% endblock %}
 
 {% block content %}
-<section class="hero-section">
-    <div class="hero-glow hero-glow-one"></div>
-    <div class="hero-glow hero-glow-two"></div>
-    <div class="container">
-        <div class="row align-items-center gy-5">
-            <div class="col-lg-6">
-                <div class="hero-copy reveal">
-                    <div class="eyebrow"><span></span> Your campus-to-career companion</div>
-                    <h1>Your Career Journey <span>Starts Here.</span></h1>
-                    <p class="hero-description">Connect with top companies, discover exciting opportunities and take the next step towards your dream career.</p>
-                    <div class="hero-actions">
-                        <a class="btn btn-primary btn-hero" href="#jobs">Explore Jobs <i class="bi bi-arrow-right"></i></a>
-                        <a class="btn btn-outline-primary btn-hero" href="#how-it-works">Get Started</a>
-                    </div>
-                    <div class="hero-trust">
-                        <div class="avatar-stack" aria-label="Successful students">
-                            <img src="{% static 'core/images/student-avatar.png' %}" alt="Student">
-                            <img src="{% static 'core/images/student-avatar.png' %}" alt="Student">
-                            <img src="{% static 'core/images/student-avatar.png' %}" alt="Student">
-                            <span>+2k</span>
-                        </div>
-                        <div>
-                            <div class="rating-stars" aria-label="Rated 4.9 out of 5">★★★★★</div>
-                            <small>Trusted by 2,000+ students</small>
-                        </div>
-                    </div>
+<div class="dashboard-page">
+    <div class="dashboard-heading">
+        <div>
+            <p class="dashboard-kicker">Placement overview</p>
+            <h1>Good morning, Admin <span>👋</span></h1>
+            <p>Here's what is happening with campus placements today.</p>
+        </div>
+        <div class="dashboard-heading-actions">
+            <button class="btn btn-light dashboard-search" type="button" data-dashboard-search><i class="bi bi-search"></i><span>Search</span></button>
+            <button class="btn btn-primary" type="button" data-quick-action="Invite Members" data-message="Open the team invitation workflow when Django URL names are finalized."><i class="bi bi-person-plus"></i> Invite Team</button>
+        </div>
+    </div>
+
+    <p class="sample-banner"><i class="bi bi-info-circle"></i> Temporary demonstration data — ready for future database integration.</p>
+
+    <section class="stat-card-grid" aria-label="Placement summary">
+        <article class="dashboard-stat blue-card reveal">
+            <div class="stat-card-heading"><span class="stat-card-icon"><i class="bi bi-person-badge"></i></span><span class="trend positive"><i class="bi bi-arrow-up"></i> 8.2%</span></div>
+            <strong>450</strong><p>Total Students</p>
+        </article>
+        <article class="dashboard-stat green-card reveal">
+            <div class="stat-card-heading"><span class="stat-card-icon"><i class="bi bi-trophy"></i></span><span class="trend positive"><i class="bi bi-arrow-up"></i> 12.4%</span></div>
+            <strong>342</strong><p>Students Placed</p>
+        </article>
+        <article class="dashboard-stat orange-card reveal">
+            <div class="stat-card-heading"><span class="stat-card-icon"><i class="bi bi-graph-up-arrow"></i></span><span class="trend positive"><i class="bi bi-arrow-up"></i> 5.6%</span></div>
+            <strong>76%</strong><p>Placement Rate</p>
+        </article>
+        <article class="dashboard-stat purple-card reveal">
+            <div class="stat-card-heading"><span class="stat-card-icon"><i class="bi bi-briefcase"></i></span><span class="trend positive"><i class="bi bi-arrow-up"></i> 3.1%</span></div>
+            <strong>28</strong><p>Active Jobs</p>
+        </article>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="section-title-row"><div><p class="dashboard-kicker">Shortcuts</p><h2>Quick Actions</h2></div></div>
+        <div class="quick-action-grid">
+            <button class="quick-action-card" type="button" data-quick-action="Invite Members" data-message="Add team members to the placement administration workspace.">
+                <span class="quick-icon blue"><i class="bi bi-person-plus"></i></span><span><strong>Invite Members</strong><small>Add team members.</small></span><i class="bi bi-arrow-up-right quick-arrow"></i>
+            </button>
+            <button class="quick-action-card" type="button" data-quick-action="Export All Data" data-message="Prepare placement reports for export when the reporting backend is available.">
+                <span class="quick-icon green"><i class="bi bi-download"></i></span><span><strong>Export All Data</strong><small>Download reports.</small></span><i class="bi bi-arrow-up-right quick-arrow"></i>
+            </button>
+            <button class="quick-action-card" type="button" data-quick-action="Add Student" data-message="Open the student registration workflow in the future.">
+                <span class="quick-icon orange"><i class="bi bi-person-add"></i></span><span><strong>Add Student</strong><small>Register a student.</small></span><i class="bi bi-arrow-up-right quick-arrow"></i>
+            </button>
+            <button class="quick-action-card" type="button" data-quick-action="Add Company" data-message="Open the company registration workflow in the future.">
+                <span class="quick-icon purple"><i class="bi bi-building-add"></i></span><span><strong>Add Company</strong><small>Register a company.</small></span><i class="bi bi-arrow-up-right quick-arrow"></i>
+            </button>
+            <button class="quick-action-card" type="button" data-quick-action="Schedule Report" data-message="Configure recurring placement report scheduling.">
+                <span class="quick-icon red"><i class="bi bi-calendar-plus"></i></span><span><strong>Schedule Report</strong><small>Schedule reports.</small></span><i class="bi bi-arrow-up-right quick-arrow"></i>
+            </button>
+        </div>
+    </section>
+
+    <section class="dashboard-grid-three">
+        <article class="dashboard-panel reveal">
+            <div class="panel-heading"><div><p class="panel-kicker">Applications</p><h2>Upcoming Deadlines</h2></div><a href="#">View all</a></div>
+            <div class="deadline-list">
+                <div class="deadline-item">
+                    <span class="deadline-icon blue"><i class="bi bi-code-slash"></i></span>
+                    <div><strong>Software Engineer</strong><small>NovaTech · 124 applied</small></div><span class="deadline-date urgent">28 Dec</span>
+                </div>
+                <div class="deadline-item">
+                    <span class="deadline-icon green"><i class="bi bi-bar-chart"></i></span>
+                    <div><strong>Data Analyst</strong><small>Aurora Labs · 96 applied</small></div><span class="deadline-date">30 Dec</span>
+                </div>
+                <div class="deadline-item">
+                    <span class="deadline-icon purple"><i class="bi bi-vector-pen"></i></span>
+                    <div><strong>UI/UX Designer</strong><small>CloudX · 68 applied</small></div><span class="deadline-date">02 Jan</span>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="hero-visual reveal reveal-delay">
-                    <div class="hero-image-wrap">
-                        <img src="{% static 'core/images/hero-placement.jpg' %}"
-                             alt="College students collaborating with laptops" class="hero-image">
-                        <div class="hero-image-overlay"></div>
-                        <button class="image-action image-action-light" type="button" data-image-action="profile"
-                                data-title="Student Profile" data-content="Explore student skills, education and placement readiness."
-                                aria-label="View Student Profile">
-                            <i class="bi bi-person-badge"></i> View Student Profile
-                        </button>
-                    </div>
-                    <div class="floating-card placement-card">
-                        <span class="floating-icon success"><i class="bi bi-check-lg"></i></span>
-                        <div>
-                            <strong>Placement Confirmed!</strong>
-                            <small>Software Engineer · Bangalore</small>
-                        </div>
-                        <button class="placement-details-action" type="button" data-image-action="placement"
-                                data-title="Placement Confirmation"
-                                data-content="View placement outcomes, role categories and current opportunities for your career journey."
-                                aria-label="View Placement Details">
-                            <i class="bi bi-arrow-up-right"></i>
-                        </button>
-                    </div>
-                    <div class="floating-card company-card">
-                        <div class="mini-logo"><i class="bi bi-buildings-fill"></i></div>
-                        <div>
-                            <small>Top recruiters</small>
-                            <strong>150+ companies</strong>
-                        </div>
-                    </div>
-                    <div class="experience-badge">
-                        <strong>95%</strong>
-                        <span>Placement<br>Success</span>
-                    </div>
+        </article>
+
+        <article class="dashboard-panel reveal">
+            <div class="panel-heading"><div><p class="panel-kicker">Recruitment</p><h2>Top Recruiters</h2></div><a href="#">View all</a></div>
+            <div class="recruiter-list">
+                <div class="recruiter-item"><span class="recruiter-logo tcs">TCS</span><div><strong>Tata Consultancy Services</strong><small>48 placements</small></div><b>1</b></div>
+                <div class="recruiter-item"><span class="recruiter-logo infosys">I</span><div><strong>Infosys</strong><small>42 placements</small></div><b>2</b></div>
+                <div class="recruiter-item"><span class="recruiter-logo wipro">W</span><div><strong>Wipro</strong><small>36 placements</small></div><b>3</b></div>
+                <div class="recruiter-item"><span class="recruiter-logo hcl">HCL</span><div><strong>HCL Technologies</strong><small>31 placements</small></div><b>4</b></div>
+            </div>
+        </article>
+
+        <article class="dashboard-panel reveal">
+            <div class="panel-heading"><div><p class="panel-kicker">Departments</p><h2>Needs Attention</h2></div><a href="#">Details</a></div>
+            <div class="attention-list">
+                <div class="attention-item"><div><strong>EEE Department</strong><span>58% of 75% target</span></div><div class="department-progress"><span style="width:58%"></span></div><b>58%</b></div>
+                <div class="attention-item"><div><strong>Mechanical</strong><span>63% of 75% target</span></div><div class="department-progress orange"><span style="width:63%"></span></div><b>63%</b></div>
+                <div class="attention-item"><div><strong>CSE Department</strong><span>82% of 75% target</span></div><div class="department-progress green"><span style="width:82%"></span></div><b>82%</b></div>
+            </div>
+        </article>
+    </section>
+
+    <section class="analytics-grid">
+        <article class="dashboard-panel analytics-main reveal">
+            <div class="panel-heading"><div><p class="panel-kicker">Analytics</p><h2>Placement Progress</h2></div><select class="form-select period-select" aria-label="Analytics period"><option>Monthly</option><option>Quarterly</option></select></div>
+            <div class="chart-legend"><span><i class="blue-dot"></i>Placements</span><span><i class="green-dot"></i>Applications</span></div>
+            <div class="bar-chart" aria-label="Monthly placement progress chart">
+                <div class="chart-axis"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                <div class="chart-bars">
+                    <div class="bar-group"><div class="bar blue" style="height:52%"></div><div class="bar pale" style="height:68%"></div><small>Jan</small></div>
+                    <div class="bar-group"><div class="bar blue" style="height:58%"></div><div class="bar pale" style="height:72%"></div><small>Feb</small></div>
+                    <div class="bar-group"><div class="bar blue" style="height:64%"></div><div class="bar pale" style="height:78%"></div><small>Mar</small></div>
+                    <div class="bar-group"><div class="bar blue" style="height:76%"></div><div class="bar pale" style="height:84%"></div><small>Apr</small></div>
+                    <div class="bar-group"><div class="bar blue" style="height:70%"></div><div class="bar pale" style="height:88%"></div><small>May</small></div>
+                    <div class="bar-group"><div class="bar blue" style="height:86%"></div><div class="bar pale" style="height:94%"></div><small>Jun</small></div>
                 </div>
             </div>
-        </div>
-        <p class="sample-data-note">Temporary sample values — ready to be replaced with live database data.</p>
-    </div>
-</section>
+        </article>
 
-<section class="stats-section" aria-label="Placement statistics">
-    <div class="container">
-        <div class="stats-grid reveal">
-            <article class="stat-card">
-                <span class="stat-icon"><i class="bi bi-building-check"></i></span>
-                <div><strong>150+</strong><span>Hiring Partners</span></div>
-            </article>
-            <article class="stat-card">
-                <span class="stat-icon blue"><i class="bi bi-person-workspace"></i></span>
-                <div><strong>2,500+</strong><span>Students Placed</span></div>
-            </article>
-            <article class="stat-card">
-                <span class="stat-icon green"><i class="bi bi-briefcase-fill"></i></span>
-                <div><strong>500+</strong><span>Open Positions</span></div>
-            </article>
-            <article class="stat-card">
-                <span class="stat-icon gold"><i class="bi bi-trophy-fill"></i></span>
-                <div><strong>95%</strong><span>Placement Rate</span></div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<section class="section-space" id="how-it-works">
-    <div class="container">
-        <div class="section-heading reveal">
-            <div class="eyebrow centered"><span></span> Simple & effective <span></span></div>
-            <h2>How PlaceMate Works</h2>
-            <p>Three simple steps to move from campus to your dream career.</p>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <article class="process-card reveal">
-                    <span class="step-number">01</span>
-                    <div class="process-icon"><i class="bi bi-person-vcard"></i></div>
-                    <h3>Create Your Profile</h3>
-                    <p>Build a professional student profile and showcase your skills, education and achievements.</p>
-                    <a href="#how-it-works">Get started <i class="bi bi-arrow-right"></i></a>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="process-card featured-process reveal reveal-delay">
-                    <span class="step-number">02</span>
-                    <div class="process-icon"><i class="bi bi-search"></i></div>
-                    <h3>Discover Opportunities</h3>
-                    <p>Explore verified jobs matched to your interests, eligibility and career goals.</p>
-                    <a href="#jobs">Explore jobs <i class="bi bi-arrow-right"></i></a>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="process-card reveal reveal-delay-two">
-                    <span class="step-number">03</span>
-                    <div class="process-icon"><i class="bi bi-send-check"></i></div>
-                    <h3>Apply & Get Hired</h3>
-                    <p>Apply with confidence and track every application from review to selection.</p>
-                    <a href="#stories">View success stories <i class="bi bi-arrow-right"></i></a>
-                </article>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="why-section section-space">
-    <div class="container">
-        <div class="row align-items-center gy-5">
-            <div class="col-lg-6">
-                <div class="why-visual reveal">
-                    <img src="{% static 'core/images/student-interview.jpg' %}"
-                         alt="Students participating in a professional campus interview" class="why-image">
-                    <div class="why-float-card">
-                        <i class="bi bi-award-fill"></i>
-                        <div><strong>Career-ready</strong><small>Guidance at every step</small></div>
-                    </div>
-                    <button class="image-action image-action-dark" type="button" data-image-action="interview"
-                            data-title="Interview Preparation Tips"
-                            data-content="Research the company, practice common questions, prepare examples of your work and keep your portfolio ready."
-                            aria-label="Explore Interview Tips">
-                        <i class="bi bi-lightbulb"></i> Explore Interview Tips
-                    </button>
+        <article class="dashboard-panel analytics-side reveal">
+            <div class="panel-heading"><div><p class="panel-kicker">Applications</p><h2>Department-wise</h2></div></div>
+            <div class="department-chart">
+                <div class="donut" role="img" aria-label="Department placement distribution"><div><strong>342</strong><span>Placed</span></div></div>
+                <div class="department-legend">
+                    <div><span><i class="legend-dot blue-dot"></i>CSE</span><strong>38%</strong></div>
+                    <div><span><i class="legend-dot green-dot"></i>ECE</span><strong>27%</strong></div>
+                    <div><span><i class="legend-dot orange-dot"></i>EEE</span><strong>19%</strong></div>
+                    <div><span><i class="legend-dot purple-dot"></i>Other</span><strong>16%</strong></div>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="why-copy reveal reveal-delay">
-                    <div class="eyebrow"><span></span> Why PlaceMate</div>
-                    <h2>A smarter way to begin your professional journey</h2>
-                    <p>Everything you need to find the right role, prepare with confidence and stay informed throughout the placement process.</p>
-                    <div class="feature-list">
-                        <article>
-                            <span><i class="bi bi-patch-check-fill"></i></span>
-                            <div><h3>Verified Opportunities</h3><p>Discover trusted openings from approved campus recruitment partners.</p></div>
-                        </article>
-                        <article>
-                            <span><i class="bi bi-sliders"></i></span>
-                            <div><h3>Personalized Matches</h3><p>Find roles aligned with your degree, skills and career interests.</p></div>
-                        </article>
-                        <article>
-                            <span><i class="bi bi-clock-history"></i></span>
-                            <div><h3>Real-time Tracking</h3><p>Follow every application from submission to final selection.</p></div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+            <p class="sample-chart-note">Sample analytics — company-wise recruitment and application totals pending database integration.</p>
+        </article>
+    </section>
+</div>
 
-<section class="section-space categories-section" id="jobs">
-    <div class="container">
-        <div class="section-heading-row reveal">
-            <div class="section-heading text-start">
-                <div class="eyebrow"><span></span> Explore opportunities</div>
-                <h2>Popular Job Categories</h2>
-            </div>
-            <a class="text-link" href="#jobs">View all jobs <i class="bi bi-arrow-right"></i></a>
-        </div>
-        <div class="row g-4">
-            <div class="col-sm-6 col-lg-3">
-                <article class="category-card reveal">
-                    <span class="category-icon tech"><i class="bi bi-code-slash"></i></span>
-                    <h3>Software & IT</h3>
-                    <p>124 open positions</p>
-                    <a href="#companies" aria-label="Explore Software and IT companies"><i class="bi bi-arrow-up-right"></i></a>
-                </article>
-            </div>
-            <div class="col-sm-6 col-lg-3">
-                <article class="category-card reveal reveal-delay">
-                    <span class="category-icon finance"><i class="bi bi-bar-chart-line"></i></span>
-                    <h3>Finance & Banking</h3>
-                    <p>86 open positions</p>
-                    <a href="#companies" aria-label="Explore Finance and Banking companies"><i class="bi bi-arrow-up-right"></i></a>
-                </article>
-            </div>
-            <div class="col-sm-6 col-lg-3">
-                <article class="category-card reveal reveal-delay-two">
-                    <span class="category-icon marketing"><i class="bi bi-megaphone"></i></span>
-                    <h3>Marketing & Sales</h3>
-                    <p>72 open positions</p>
-                    <a href="#companies" aria-label="Explore Marketing and Sales companies"><i class="bi bi-arrow-up-right"></i></a>
-                </article>
-            </div>
-            <div class="col-sm-6 col-lg-3">
-                <article class="category-card reveal reveal-delay-three">
-                    <span class="category-icon design"><i class="bi bi-vector-pen"></i></span>
-                    <h3>Design & Creative</h3>
-                    <p>48 open positions</p>
-                    <a href="#companies" aria-label="Explore Design and Creative companies"><i class="bi bi-arrow-up-right"></i></a>
-                </article>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section-space company-section" id="companies">
-    <div class="container">
-        <div class="section-heading reveal">
-            <div class="eyebrow centered"><span></span> Trusted recruiters <span></span></div>
-            <h2>Featured Companies</h2>
-            <p>Explore opportunities with leading organizations recruiting on campus.</p>
-        </div>
-        <div class="company-grid reveal">
-            <article class="company-logo-card company-action-card" role="button" tabindex="0"
-                     data-image-action="company" data-title="NovaTech" data-content="Technology recruiting partner for software and engineering opportunities."
-                     aria-label="View NovaTech company details">
-                <img class="company-placeholder" src="{% static 'core/images/company-placeholder.png' %}" alt="NovaTech company placeholder">
-                <div><strong>NovaTech</strong><small>Technology</small><span class="company-action">View Company Details</span></div>
-            </article>
-            <article class="company-logo-card company-action-card" role="button" tabindex="0"
-                     data-image-action="company" data-title="Aurora Labs" data-content="AI and analytics recruiting partner for data-focused roles."
-                     aria-label="View Aurora Labs company details">
-                <img class="company-placeholder" src="{% static 'core/images/company-placeholder.png' %}" alt="Aurora Labs company placeholder">
-                <div><strong>Aurora Labs</strong><small>AI & Analytics</small><span class="company-action">View Company Details</span></div>
-            </article>
-            <article class="company-logo-card company-action-card" role="button" tabindex="0"
-                     data-image-action="company" data-title="CloudX" data-content="Cloud services recruiting partner for infrastructure and platform roles."
-                     aria-label="View CloudX company details">
-                <img class="company-placeholder" src="{% static 'core/images/company-placeholder.png' %}" alt="CloudX company placeholder">
-                <div><strong>CloudX</strong><small>Cloud Services</small><span class="company-action">View Company Details</span></div>
-            </article>
-            <article class="company-logo-card company-action-card" role="button" tabindex="0"
-                     data-image-action="company" data-title="Finverse" data-content="Fintech recruiting partner for finance, operations and technology roles."
-                     aria-label="View Finverse company details">
-                <img class="company-placeholder" src="{% static 'core/images/company-placeholder.png' %}" alt="Finverse company placeholder">
-                <div><strong>Finverse</strong><small>Fintech</small><span class="company-action">View Company Details</span></div>
-            </article>
-            <article class="company-logo-card company-action-card" role="button" tabindex="0"
-                     data-image-action="company" data-title="GreenTrail" data-content="Consulting recruiting partner for strategy and business transformation roles."
-                     aria-label="View GreenTrail company details">
-                <img class="company-placeholder" src="{% static 'core/images/company-placeholder.png' %}" alt="GreenTrail company placeholder">
-                <div><strong>GreenTrail</strong><small>Consulting</small><span class="company-action">View Company Details</span></div>
-            </article>
-            <article class="company-logo-card company-action-card" role="button" tabindex="0"
-                     data-image-action="company" data-title="MetroX" data-content="Mobility recruiting partner for product, operations and engineering opportunities."
-                     aria-label="View MetroX company details">
-                <img class="company-placeholder" src="{% static 'core/images/company-placeholder.png' %}" alt="MetroX company placeholder">
-                <div><strong>MetroX</strong><small>Mobility</small><span class="company-action">View Company Details</span></div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<section class="section-space stories-section" id="stories">
-    <div class="container">
-        <div class="section-heading reveal">
-            <div class="eyebrow centered"><span></span> Student success <span></span></div>
-            <h2>Stories That Inspire</h2>
-            <p>Real journeys from students who turned opportunity into achievement.</p>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <article class="story-card reveal">
-                    <div class="story-image-wrap">
-                        <img src="{% static 'core/images/student-success.jpg' %}" alt="Successful student candidate">
-                        <span class="story-badge">Placed</span>
-                        <button class="image-action story-action" type="button" data-image-action="story"
-                                data-title="Ananya R. – Software Engineer"
-                                data-content="Ananya used PlaceMate to discover a matching role and prepare for every interview stage."
-                                aria-label="Read Ananya success story">Read Success Story</button>
-                    </div>
-                    <div class="story-body">
-                        <div class="story-rating">★★★★★</div>
-                        <blockquote>“PlaceMate helped me find the right role and stay confident throughout every interview.”</blockquote>
-                        <div class="story-person">
-                            <div><strong>Ananya R.</strong><span>Software Engineer</span></div>
-                            <span class="story-company">NovaTech</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="story-card reveal reveal-delay">
-                    <div class="story-image-wrap">
-                        <img src="{% static 'core/images/campus-placement.jpg' %}" alt="Successful graduate">
-                        <span class="story-badge">Placed</span>
-                        <button class="image-action story-action" type="button" data-image-action="placement"
-                                data-title="Karthik S. – Placement Details"
-                                data-content="Selected for a Data Analyst role at Aurora Labs. View and compare opportunities in the placement categories below."
-                                aria-label="View Karthik placement details">View Placement Details</button>
-                    </div>
-                    <div class="story-body">
-                        <div class="story-rating">★★★★★</div>
-                        <blockquote>“The application timeline made the entire recruitment process clear and stress-free.”</blockquote>
-                        <div class="story-person">
-                            <div><strong>Karthik S.</strong><span>Data Analyst</span></div>
-                            <span class="story-company">Aurora Labs</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="story-card reveal reveal-delay-two">
-                    <div class="story-image-wrap">
-                        <img src="{% static 'core/images/company-office.jpg' %}" alt="Successful graduate candidate">
-                        <span class="story-badge">Placed</span>
-                        <button class="image-action story-action" type="button" data-image-action="story"
-                                data-title="Meera J. – UI/UX Designer"
-                                data-content="Meera discovered a design role that matched her skills and career goals through PlaceMate."
-                                aria-label="Read Meera success story">Read Success Story</button>
-                    </div>
-                    <div class="story-body">
-                        <div class="story-rating">★★★★★</div>
-                        <blockquote>“I discovered opportunities I hadn't considered and found a role that matched my goals.”</blockquote>
-                        <div class="story-person">
-                            <div><strong>Meera J.</strong><span>UI/UX Designer</span></div>
-                            <span class="story-company">CloudX</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="faq-section section-space" id="faq">
-    <div class="container">
-        <div class="section-heading reveal">
-            <div class="eyebrow centered"><span></span> Need help <span></span></div>
-            <h2>Frequently Asked Questions</h2>
-            <p>Quick answers for students and companies using PlaceMate.</p>
-        </div>
-        <div class="faq-list reveal">
-            <details>
-                <summary>Who can use PlaceMate?</summary>
-                <p>PlaceMate is prepared for students, placement teams and participating companies.</p>
-            </details>
-            <details>
-                <summary>How do I apply for a job?</summary>
-                <p>Review the job details, confirm your eligibility and submit your application from the job detail page.</p>
-            </details>
-            <details>
-                <summary>Can companies post opportunities?</summary>
-                <p>Yes. Approved companies can use the company dashboard to create and manage campus job postings.</p>
-            </details>
-            <details>
-                <summary>How can I track an application?</summary>
-                <p>The application status page will show each stage from submission through placement decision.</p>
-            </details>
-        </div>
-    </div>
-</section>
-
-<section class="cta-section">
-    <div class="container">
-        <div class="cta-card reveal">
-            <div class="cta-pattern"></div>
-            <div class="cta-copy">
-                <div class="eyebrow light"><span></span> Take the next step</div>
-                <h2>Ready to launch your career?</h2>
-                <p>Join PlaceMate and discover opportunities that move you closer to your goals.</p>
-            </div>
-            <div class="cta-actions">
-                <a class="btn btn-light btn-cta" href="#how-it-works">Get Started <i class="bi bi-arrow-right"></i></a>
-                <a class="btn btn-cta-outline" href="#jobs">Browse Opportunities</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="modal fade" id="imageActionModal" tabindex="-1" aria-labelledby="imageActionModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content image-action-modal">
-            <div class="modal-header">
-                <h2 class="modal-title fs-5" id="imageActionModalTitle">PlaceMate Details</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p id="imageActionModalContent"></p>
-                <a class="btn btn-primary image-modal-link" href="#jobs">Explore Opportunities</a>
-            </div>
-        </div>
+<div class="dashboard-search-overlay" id="dashboardSearchOverlay" aria-hidden="true">
+    <div class="dashboard-search-box">
+        <i class="bi bi-search"></i><input type="search" id="dashboardSearchInput" placeholder="Search students, companies or jobs..." aria-label="Search dashboard"><button type="button" data-search-close aria-label="Close search"><i class="bi bi-x-lg"></i></button>
     </div>
 </div>
 {% endblock %}
