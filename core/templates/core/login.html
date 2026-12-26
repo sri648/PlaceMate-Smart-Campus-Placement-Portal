@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% block title %}Login – PlaceMate{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="container">
+    <div class="auth-card reveal is-visible">
+      <div class="eyebrow"><span></span> Welcome back</div>
+      <h1>Login to PlaceMate</h1>
+      <p>Choose your account type and continue to the portal.</p>
+      <form class="needs-validation" novalidate>
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="loginEmail">Email address</label>
+          <input class="form-control" id="loginEmail" name="email" type="email" autocomplete="email" required>
+          <div class="invalid-feedback">Enter a valid email address.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input class="form-control" id="loginPassword" name="password" type="password" minlength="6" autocomplete="current-password" required>
+          <div class="invalid-feedback">Password must be at least 6 characters.</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="loginRole">Account type</label>
+          <select class="form-select" id="loginRole" name="role" required>
+            <option value="">Select role</option>
+            <option value="student">Student</option>
+            <option value="company">Company</option>
+          </select>
+        </div>
+        <button class="btn btn-primary w-100 btn-hero" type="submit">Login <i class="bi bi-arrow-right"></i></button>
+      </form>
+      <p class="mt-3 mb-0 text-center">New to PlaceMate? <a href="{% url 'home' %}#register" class="fw-bold">Create an account</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

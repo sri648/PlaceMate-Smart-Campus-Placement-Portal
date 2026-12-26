@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PlaceMate - Smart Campus Placement Portal">
+    <title>{% block title %}PlaceMate{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="public-header">
+        <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
+            <div class="container public-nav">
+                <a class="navbar-brand brand-lockup" href="{% url 'home' %}" aria-label="PlaceMate homepage">
+                    <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                    <span><strong>Place<span>Mate</span></strong><small>SMART CAMPUS PORTAL</small></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-mobile-menu="toggle" aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="primaryNavigation">
+                    <ul class="navbar-nav public-nav-links mx-auto">
+                        <li><a class="nav-link active" data-nav-target="home" href="{% url 'home' %}#home">Home</a></li>
+                        <li><a class="nav-link" data-nav-target="students" href="#students">Students</a></li>
+                        <li><a class="nav-link" data-nav-target="companies" href="#companies">Companies</a></li>
+                        <li><a class="nav-link" data-nav-target="jobs" href="#jobs">Jobs</a></li>
+                        <li><a class="nav-link" data-nav-target="features" href="#features">Features</a></li>
+                        <li><a class="nav-link" data-nav-target="about" href="#about">About</a></li>
+                    </ul>
+                    <div class="public-nav-actions">
+                        <a class="btn sign-in-button" href="{% url 'home' %}#login" aria-label="Sign In - login route pending">Sign In</a>
+                        <a class="btn register-button" href="{% url 'home' %}#register" aria-label="Register - registration route pending">Register <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">{% block content %}{% endblock %}</main>
+
+    <footer class="public-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="navbar-brand brand-lockup footer-brand" href="{% url 'home' %}">
+                        <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                        <span><strong>Place<span>Mate</span></strong><small>SMART CAMPUS PORTAL</small></span>
+                    </a>
+                    <p>Connecting students, colleges and companies for smarter campus placements.</p>
+                </div>
+                <div><h2>Platform</h2><a href="{% url 'home' %}#students">Students</a><a href="{% url 'home' %}#companies">Companies</a><a href="{% url 'home' %}#jobs">Jobs</a></div>
+                <div><h2>Explore</h2><a href="{% url 'home' %}#features">Features</a><a href="{% url 'home' %}#about">About</a><a href="{% url 'home' %}#login">Sign In</a></div>
+                <div><h2>Contact</h2><p>Campus Placement Cell</p><p>placement@placemate.edu</p></div>
+            </div>
+            <div class="footer-bottom"><span>&copy; {% now "Y" %} PlaceMate</span><span>Built for smarter placements</span></div>
+        </div>
+    </footer>
+    <button class="back-to-top" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'core/js/script.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
