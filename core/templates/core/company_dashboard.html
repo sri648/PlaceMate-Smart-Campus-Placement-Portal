@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Company Dashboard – PlaceMate{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <div class="container">
+    <div class="page-heading"><div><h1>Company Dashboard</h1><p>Post openings and manage applicant activity.</p></div><button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#postJobModal"><i class="bi bi-plus-lg"></i> Post a Job</button></div>
+    <div class="metric-row mb-4"><div class="metric"><strong>8</strong><span>Active jobs</span></div><div class="metric"><strong>146</strong><span>Applications</span></div><div class="metric"><strong>24</strong><span>Shortlisted</span></div></div>
+    <div class="row g-4">
+      <div class="col-lg-4"><article class="panel"><div class="panel-body text-center"><img class="profile-avatar" src="{% static 'core/images/company-placeholder.png' %}" alt="Company"><h2 class="h5 mt-3 mb-1">Sample Company</h2><p class="text-muted small">Technology & Services</p><button class="btn btn-outline-primary w-100" type="button">Edit Company Profile</button></div></article></div>
+      <div class="col-lg-8"><article class="panel"><div class="panel-body"><h2 class="h5 mb-3">Recent Applications</h2>
+        <div class="job-card"><div class="d-flex justify-content-between"><div><h2>Frontend Developer</h2><p class="job-meta">42 applicants · 12 shortlisted</p></div><span class="badge text-bg-primary align-self-start">Active</span></div></div>
+        <div class="job-card"><div class="d-flex justify-content-between"><div><h2>Data Analyst</h2><p class="job-meta">68 applicants · 8 shortlisted</p></div><span class="badge text-bg-primary align-self-start">Active</span></div></div>
+      </div></article></div>
+    </div>
+  </div>
+</section>
+<div class="modal fade" id="postJobModal" tabindex="-1" aria-labelledby="postJobTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="postJobTitle">Post a Job</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><form class="needs-validation" novalidate><label class="form-label" for="jobTitle">Job title</label><input class="form-control mb-3" id="jobTitle" required><label class="form-label" for="jobLocation">Location</label><input class="form-control mb-3" id="jobLocation" required><button class="btn btn-primary w-100" type="submit">Save Job Draft</button></form></div></div></div></div>
+{% endblock %}
