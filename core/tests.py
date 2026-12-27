@@ -382,3 +382,104 @@ class PlaceMateBackendTests(TestCase):
         self.client.post(reverse("offer_respond", args=[app.id]), {"offer_status": "Declined"})
         placement.refresh_from_db()
         self.assertEqual(placement.offer_status, Placement.OfferStatus.ACCEPTED)
+
+    @patch("core.views.render", side_effect=fake_render)
+    def test_student_full_onboarding_flow(self, _):
+        # 1. Register
+        reg_resp = self.client.post(
+            reverse("register"),
+            {
+                "role": "student",
+                "name": "Asha",
+                "email": "asha@example.com",
+                "password": "Password123!",
+                "confirm_password": "Password123!",
+            },
+        )
+        self.assertRedirects(reg_resp, reverse("login"), fetch_redirect_response=False)
+
+        # 2. Login -> dashboard
+        login_resp = self.client.post(
+            reverse("login"),
+            {"email": "asha@example.com", "password": "Password123!", "role": "student"},
+        )
+        self.assertRedirects(login_resp, reverse("dashboard"), fetch_redirect_response=False)
+
+        # 3. Dashboard without profile -> student_profile_edit
+        dash_resp = self.client.get(reverse("dashboard"))
+        self.assertRedirects(
+            dash_resp, reverse("student_profile_edit"), fetch_redirect_response=False
+        )
+
+        # 4. Complete profile -> student_dashboard
+        prof_resp = self.client.post(
+            reverse("student_profile_edit"),
+            {
+                "register_number": "REG201",
+                "department": "ECE",
+                "graduation_year": 2026,
+                "cgpa": "8.90",
+                "phone_number": "9123456780",
+            },
+        )
+        self.assertRedirects(
+            prof_resp, reverse("student_dashboard"), fetch_redirect_response=False
+        )
+
+        # 5. Dashboard with profile -> student_dashboard (200)
+        self.assertRedirects(
+            self.client.get(reverse("dashboard")),
+            reverse("student_dashboard"),
+            fetch_redirect_response=False,
+        )
+        self.assertEqual(self.client.get(reverse("student_dashboard")).status_code, 200)
+
+    @patch("core.views.render", side_effect=fake_render)
+    def test_company_full_onboarding_flow(self, _):
+        # 1. Register
+        reg_resp = self.client.post(
+            reverse("register"),
+            {
+                "role": "company",
+                "name": "Initech",
+                "email": "hr@initech.com",
+                "password": "Password123!",
+                "confirm_password": "Password123!",
+            },
+        )
+        self.assertRedirects(reg_resp, reverse("login"), fetch_redirect_response=False)
+
+        # 2. Login -> dashboard
+        login_resp = self.client.post(
+            reverse("login"),
+            {"email": "hr@initech.com", "password": "Password123!", "role": "company"},
+        )
+        self.assertRedirects(login_resp, reverse("dashboard"), fetch_redirect_response=False)
+
+        # 3. Dashboard without profile -> company_profile_edit
+        dash_resp = self.client.get(reverse("dashboard"))
+        self.assertRedirects(
+            dash_resp, reverse("company_profile_edit"), fetch_redirect_response=False
+        )
+
+        # 4. Complete profile -> company_dashboard
+        prof_resp = self.client.post(
+            reverse("company_profile_edit"),
+            {
+                "company_name": "Initech",
+                "industry": "Software",
+                "location": "Pune",
+                "contact_email": "hr@initech.com",
+            },
+        )
+        self.assertRedirects(
+            prof_resp, reverse("company_dashboard"), fetch_redirect_response=False
+        )
+
+        # 5. Dashboard with profile -> company_dashboard (200)
+        self.assertRedirects(
+            self.client.get(reverse("dashboard")),
+            reverse("company_dashboard"),
+            fetch_redirect_response=False,
+        )
+        self.assertEqual(self.client.get(reverse("company_dashboard")).status_code, 200)
