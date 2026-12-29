@@ -1,0 +1,88 @@
+{% extends 'core/base.html' %}
+{% block title %}Applicants – PlaceMate{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="container">
+        <div class="page-heading">
+            <div>
+                <h1>Job Applicants</h1>
+                <p>Review student applications and update their progress.</p>
+            </div>
+            <a href="{% url 'company_dashboard' %}" class="btn btn-outline-primary">
+                Back to Dashboard
+            </a>
+        </div>
+
+        {% if applications %}
+            <div class="row g-4">
+                {% for application in applications %}
+                <div class="col-12">
+                    <article class="panel">
+                        <div class="panel-body">
+                            <div class="d-flex justify-content-between flex-wrap gap-3">
+                                <div>
+                                    <h2 class="h5 mb-1">
+                                        {{ application.student.user.get_full_name|default:application.student.user.username }}
+                                    </h2>
+                                    <p class="text-muted mb-1">
+                                        {{ application.student.register_number }}
+                                    </p>
+                                    <p class="mb-1">
+                                        <strong>Department:</strong>
+                                        {{ application.student.department }}
+                                    </p>
+                                    <p class="mb-1">
+                                        <strong>CGPA:</strong>
+                                        {{ application.student.cgpa }}
+                                    </p>
+                                    <p class="mb-1">
+                                        <strong>Job:</strong>
+                                        {{ application.job.job_title }}
+                                    </p>
+                                    <p class="text-muted small mb-0">
+                                        Applied: {{ application.applied_at|date:"d M Y" }}
+                                    </p>
+                                </div>
+
+                                <div class="text-end">
+                                    <span class="badge text-bg-primary">
+                                        {{ application.status }}
+                                    </span>
+                                    <p class="small text-muted mt-2">
+                                        Application #{{ application.id }}
+                                    </p>
+                                    <a href="{% url 'application_status' application.id %}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        View Application
+                                    </a>
+                                </div>
+                            </div>
+
+                            {% if application.student.resume %}
+                            <div class="mt-3">
+                                <a href="{{ application.student.resume.url }}"
+                                   target="_blank"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    View Resume
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </article>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="panel">
+                <div class="panel-body text-center py-5">
+                    <h3 class="h5">No applicants yet</h3>
+                    <p class="text-muted mb-0">
+                        Student applications will appear here.
+                    </p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

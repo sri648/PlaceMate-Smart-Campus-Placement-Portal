@@ -1,0 +1,82 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Manage Applications | PlaceMate{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="mb-4">
+        <h2>Manage Applications</h2>
+        <p class="text-muted">Review and monitor student job applications.</p>
+    </div>
+
+    <form method="get" class="card p-3 mb-4 shadow-sm">
+        <div class="row g-3">
+            <div class="col-md-5">
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="Search student, job or company"
+                    value="{{ q|default:'' }}"
+                >
+            </div>
+
+            <div class="col-md-4">
+                <select name="status" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option value="Applied" {% if selected_status == "Applied" %}selected{% endif %}>Applied</option>
+                    <option value="Shortlisted" {% if selected_status == "Shortlisted" %}selected{% endif %}>Shortlisted</option>
+                    <option value="Interview" {% if selected_status == "Interview" %}selected{% endif %}>Interview</option>
+                    <option value="Selected" {% if selected_status == "Selected" %}selected{% endif %}>Selected</option>
+                    <option value="Rejected" {% if selected_status == "Rejected" %}selected{% endif %}>Rejected</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <a href="{% url 'officer_applications' %}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    <div class="card shadow-sm p-3">
+        {% if applications %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Register No.</th>
+                        <th>Job</th>
+                        <th>Company</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td>{{ application.student.user.get_full_name|default:application.student.user.username }}</td>
+                        <td>{{ application.student.register_number }}</td>
+                        <td>{{ application.job.job_title }}</td>
+                        <td>{{ application.job.company.company_name }}</td>
+                        <td>{{ application.applied_at|date:"d M Y" }}</td>
+                        <td>{{ application.get_status_display }}</td>
+                        <td>
+                            <a href="{% url 'application_status' application.id %}"
+                               class="btn btn-sm btn-outline-primary">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-muted mb-0">No matching applications found.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

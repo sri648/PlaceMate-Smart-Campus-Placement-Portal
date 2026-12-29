@@ -1,0 +1,143 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Student Profile | PlaceMate{% endblock %}
+
+{% block content %}
+<style>
+    .profile-page {
+        background: #f5f7fc;
+        min-height: 80vh;
+        padding: 55px 15px;
+    }
+
+    .profile-card {
+        max-width: 850px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(30, 50, 90, .08);
+    }
+
+    .profile-heading h2 {
+        color: #172747;
+        font-weight: 800;
+    }
+
+    .profile-heading p {
+        color: #78869b;
+        margin-bottom: 28px;
+    }
+
+    .profile-card form p {
+        margin-bottom: 20px;
+    }
+
+    .profile-card form label {
+        display: block;
+        color: #263858;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .profile-card input:not([type="checkbox"]),
+    .profile-card select,
+    .profile-card textarea {
+        width: 100%;
+        padding: 11px 13px;
+        border: 1px solid #dce3ef;
+        border-radius: 8px;
+        outline: none;
+    }
+
+    .profile-card input:focus,
+    .profile-card select:focus,
+    .profile-card textarea:focus {
+        border-color: #3267dc;
+        box-shadow: 0 0 0 3px rgba(50, 103, 220, .1);
+    }
+
+    .profile-card input[type="checkbox"] {
+        margin-right: 8px;
+    }
+
+    .profile-card ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .profile-card .helptext {
+        display: block;
+        color: #8290a5;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .profile-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .save-btn {
+        background: #3267dc;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 700;
+    }
+
+    .save-btn:hover {
+        background: #204fb8;
+    }
+
+    .cancel-btn {
+        padding: 12px 25px;
+        border-radius: 8px;
+        border: 1px solid #dce3ef;
+        color: #52627c;
+        text-decoration: none;
+        font-weight: 700;
+    }
+</style>
+
+<div class="profile-page">
+    <div class="profile-card">
+
+        <div class="profile-heading">
+            <h2>Complete Your Student Profile</h2>
+            <p>
+                Add your academic details, skills and resume to improve your
+                placement opportunities.
+            </p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    Please correct the errors below.
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            {{ form.as_p }}
+
+            <div class="profile-actions">
+                <button type="submit" class="save-btn">
+                    Save Profile
+                </button>
+
+                <a href="{% url 'student_dashboard' %}" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

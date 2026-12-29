@@ -1,19 +1,96 @@
+
 {% extends 'core/base.html' %}
-{% load static %}
-{% block title %}Company Dashboard – PlaceMate{% endblock %}
+{% block title %}Company Dashboard | PlaceMate{% endblock %}
+
 {% block content %}
-<section class="dashboard-page">
-  <div class="container">
-    <div class="page-heading"><div><h1>Company Dashboard</h1><p>Post openings and manage applicant activity.</p></div><button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#postJobModal"><i class="bi bi-plus-lg"></i> Post a Job</button></div>
-    <div class="metric-row mb-4"><div class="metric"><strong>8</strong><span>Active jobs</span></div><div class="metric"><strong>146</strong><span>Applications</span></div><div class="metric"><strong>24</strong><span>Shortlisted</span></div></div>
-    <div class="row g-4">
-      <div class="col-lg-4"><article class="panel"><div class="panel-body text-center"><img class="profile-avatar" src="{% static 'core/images/company-placeholder.png' %}" alt="Company"><h2 class="h5 mt-3 mb-1">Sample Company</h2><p class="text-muted small">Technology & Services</p><button class="btn btn-outline-primary w-100" type="button">Edit Company Profile</button></div></article></div>
-      <div class="col-lg-8"><article class="panel"><div class="panel-body"><h2 class="h5 mb-3">Recent Applications</h2>
-        <div class="job-card"><div class="d-flex justify-content-between"><div><h2>Frontend Developer</h2><p class="job-meta">42 applicants · 12 shortlisted</p></div><span class="badge text-bg-primary align-self-start">Active</span></div></div>
-        <div class="job-card"><div class="d-flex justify-content-between"><div><h2>Data Analyst</h2><p class="job-meta">68 applicants · 8 shortlisted</p></div><span class="badge text-bg-primary align-self-start">Active</span></div></div>
-      </div></article></div>
+<section class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <span class="text-primary fw-semibold">COMPANY PORTAL</span>
+            <h2 class="fw-bold mt-2">{{ profile.company_name|default:"Company Dashboard" }}</h2>
+            <p class="text-muted mb-0">Manage job openings and student applications.</p>
+        </div>
+        <a href="{% url 'job_create' %}" class="btn btn-primary">+ Post a Job</a>
     </div>
-  </div>
+
+    {% if not profile %}
+    <div class="alert alert-warning">
+        Complete your company profile before posting jobs.
+        <a href="{% url 'company_profile_edit' %}">Complete Profile</a>
+    </div>
+    {% endif %}
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Total Jobs</p>
+                <h2 class="fw-bold">{{ total_jobs|default:0 }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Active Jobs</p>
+                <h2 class="fw-bold text-primary">{{ active_jobs|default:0 }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Applications</p>
+                <h2 class="fw-bold">{{ total_applications|default:0 }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Shortlisted</p>
+                <h2 class="fw-bold text-success">{{ shortlisted|default:0 }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Your Job Openings</h5>
+            <a href="{% url 'company_profile_edit' %}" class="btn btn-sm btn-outline-primary">Edit Profile</a>
+        </div>
+
+        {% if jobs %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Location</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td>{{ job.job_title }}</td>
+                        <td>{{ job.location }}</td>
+                        <td>{{ job.application_deadline|date:"d M Y" }}</td>
+                        <td>
+                            {% if job.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td class="d-flex flex-wrap gap-2">
+                            <a href="{% url 'job_detail' job.id %}" class="btn btn-sm btn-outline-primary">View</a>
+                            <a href="{% url 'job_edit' job.id %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <a href="{% url 'applicant_list' job.id %}" class="btn btn-sm btn-primary">Applicants</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">You have not posted any jobs yet.</p>
+        {% endif %}
+    </div>
 </section>
-<div class="modal fade" id="postJobModal" tabindex="-1" aria-labelledby="postJobTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="postJobTitle">Post a Job</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><form class="needs-validation" novalidate><label class="form-label" for="jobTitle">Job title</label><input class="form-control mb-3" id="jobTitle" required><label class="form-label" for="jobLocation">Location</label><input class="form-control mb-3" id="jobLocation" required><button class="btn btn-primary w-100" type="submit">Save Job Draft</button></form></div></div></div></div>
 {% endblock %}

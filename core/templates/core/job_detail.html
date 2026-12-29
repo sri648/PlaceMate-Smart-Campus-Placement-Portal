@@ -1,10 +1,87 @@
+
 {% extends 'core/base.html' %}
-{% block title %}Job Details – PlaceMate{% endblock %}
+{% block title %}{{ job.job_title }} | PlaceMate{% endblock %}
+
 {% block content %}
-<section class="detail-page">
-  <div class="container">
-    <div class="job-detail-head"><div><div class="eyebrow"><span></span> Software · Full-time</div><h1 class="h2">Junior Software Engineer</h1><p class="text-muted mb-0">NovaTech · Bangalore</p></div><button class="btn btn-primary" type="button" data-image-action="apply" data-title="Application Ready" data-content="Please confirm your profile is complete before submitting your application.">Apply Now</button></div>
-    <div class="row g-4"><div class="col-lg-8"><article class="panel"><div class="panel-body"><h2 class="h5">Job Description</h2><p class="text-muted">Join a collaborative engineering team building reliable web applications for campus and enterprise users.</p><h2 class="h5 mt-4">Responsibilities</h2><ul class="text-muted"><li>Develop and test web application features.</li><li>Work with Django, Python and REST APIs.</li><li>Participate in code reviews and sprint planning.</li></ul><h2 class="h5 mt-4">Eligibility</h2><ul class="text-muted"><li>Bachelor's degree in Computer Science or related field.</li><li>Minimum 60% overall score or campus-defined requirement.</li><li>Knowledge of Python, SQL and data structures.</li></ul></div></article></div><div class="col-lg-4"><aside class="panel"><div class="panel-body"><h2 class="h5">Job Overview</h2><div class="detail-list"><div><span>Salary</span><strong>Not disclosed</strong></div><div><span>Experience</span><strong>0–1 years</strong></div><div><span>Openings</span><strong>12</strong></div><div><span>Deadline</span><strong>Sample date</strong></div></div></div></aside></div></div>
-  </div>
+<section class="container py-5">
+    <a href="{% url 'job_list' %}" class="text-decoration-none">← Back to Jobs</a>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mt-3">
+        <div class="d-flex flex-wrap justify-content-between gap-3">
+            <div>
+                <span class="badge bg-primary-subtle text-primary mb-3">
+                    {{ job.company.industry|default:"Job Opportunity" }}
+                </span>
+                <h2 class="fw-bold">{{ job.job_title }}</h2>
+                <h5 class="text-muted">{{ job.company.company_name }}</h5>
+                <p class="text-muted">{{ job.location }}</p>
+            </div>
+
+            {% if job.is_active %}
+                <span class="badge bg-success align-self-start">Active</span>
+            {% else %}
+                <span class="badge bg-secondary align-self-start">Inactive</span>
+            {% endif %}
+        </div>
+
+        <hr>
+
+        <div class="row g-4 my-2">
+            <div class="col-md-4">
+                <small class="text-muted">Salary Package</small>
+                <h6 class="fw-bold">{{ job.salary_package }}</h6>
+            </div>
+            <div class="col-md-4">
+                <small class="text-muted">Minimum CGPA</small>
+                <h6 class="fw-bold">{{ job.required_cgpa }}</h6>
+            </div>
+            <div class="col-md-4">
+                <small class="text-muted">Application Deadline</small>
+                <h6 class="fw-bold">{{ job.application_deadline|date:"d M Y" }}</h6>
+            </div>
+        </div>
+
+        <hr>
+
+        <h5 class="fw-bold">Job Description</h5>
+        <p>{{ job.job_description|linebreaks }}</p>
+
+        <h5 class="fw-bold mt-3">Eligibility Criteria</h5>
+        <p>{{ job.eligibility_criteria|linebreaks }}</p>
+
+        <h5 class="fw-bold mt-3">Required Skills</h5>
+        {% for skill in job.required_skills.all %}
+            <span class="badge bg-light text-dark border me-1 mb-2">{{ skill.skill_name }}</span>
+        {% empty %}
+            <p class="text-muted">No specific skills listed.</p>
+        {% endfor %}
+
+        <hr>
+
+        {% if user.is_authenticated %}
+            {% if can_apply %}
+                {% if already_applied %}
+                    <button class="btn btn-secondary" disabled>Already Applied</button>
+                {% elif job.is_active %}
+                    <form method="post" action="{% url 'job_apply' job.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary px-4">Apply Now</button>
+                    </form>
+                {% else %}
+                    <button class="btn btn-secondary" disabled>Applications Closed</button>
+                {% endif %}
+            {% endif %}
+
+            {% if user == job.company.user %}
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a href="{% url 'job_edit' job.id %}" class="btn btn-outline-primary">Edit Job</a>
+                    <a href="{% url 'applicant_list' job.id %}" class="btn btn-outline-secondary">View Applicants</a>
+                </div>
+            {% endif %}
+        {% else %}
+            <p class="text-muted">Login as a student to apply for this job.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary">Login to Apply</a>
+        {% endif %}
+    </div>
 </section>
 {% endblock %}

@@ -149,3 +149,34 @@ class Placement(models.Model):
 
     def __str__(self):
         return f"{self.application.student} - {self.application.job}"
+
+
+class ApplicationStatusHistory(models.Model):
+    application = models.ForeignKey(
+        JobApplication,
+        on_delete=models.CASCADE,
+        related_name="status_history",
+    )
+    old_status = models.CharField(max_length=20, blank=True)
+    new_status = models.CharField(
+        max_length=20,
+        choices=JobApplication.ApplicationStatus.choices,
+    )
+    changed_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="application_status_changes",
+    )
+    remarks = models.TextField(blank=True)
+    changed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["changed_at"]
+
+    def __str__(self):
+        return (
+            f"{self.application} - "
+            f"{self.old_status or 'Created'} → {self.new_status}"
+        )
