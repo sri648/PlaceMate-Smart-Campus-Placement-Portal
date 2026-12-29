@@ -1,0 +1,68 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Placement Reports | PlaceMate{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="mb-4">
+        <h2>Placement Reports</h2>
+        <p class="text-muted">Summary of student placement performance.</p>
+    </div>
+
+    <div class="row g-3 mb-5">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm h-100">
+                <p class="text-muted mb-1">Total Students</p>
+                <h3>{{ total_students|default:0 }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm h-100">
+                <p class="text-muted mb-1">Placed Students</p>
+                <h3>{{ placed_students|default:0 }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm h-100">
+                <p class="text-muted mb-1">Unplaced Students</p>
+                <h3>{{ unplaced_students|default:0 }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm h-100">
+                <p class="text-muted mb-1">Placement Percentage</p>
+                <h3>{{ placement_percentage|default:0 }}%</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <h4 class="mb-3">Department-wise Placement Summary</h4>
+
+        {% if department_stats %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Total Students</th>
+                        <th>Placed Students</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in department_stats %}
+                    <tr>
+                        <td>{{ item.department }}</td>
+                        <td>{{ item.total_students }}</td>
+                        <td>{{ item.placed_students }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-muted mb-0">Department report data is not available yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,10 +1,138 @@
 {% extends 'core/base.html' %}
-{% block title %}Application Status – PlaceMate{% endblock %}
+
+{% block title %}Application Tracking | PlaceMate{% endblock %}
+
 {% block content %}
-<section class="status-page">
-  <div class="container">
-    <div class="page-heading"><div><h1>Application Status</h1><p>Track the progress of your placement application.</p></div><span class="badge text-bg-primary">In progress</span></div>
-    <div class="row g-4"><div class="col-lg-8"><article class="panel"><div class="panel-body"><h2 class="h5 mb-4">Junior Software Engineer · NovaTech</h2><ol class="status-list"><li class="complete"><span class="status-dot"><i class="bi bi-check"></i></span><strong>Application submitted</strong><p>Completed</p></li><li class="complete"><span class="status-dot"><i class="bi bi-check"></i></span><strong>Profile reviewed</strong><p>Completed</p></li><li class="current"><span class="status-dot"></span><strong>Aptitude / technical round</strong><p>Scheduled — date pending</p></li><li><span class="status-dot"></span><strong>Interview</strong><p>Upcoming</p></li><li><span class="status-dot"></span><strong>Final decision</strong><p>Pending</p></li></ol></div></article></div><div class="col-lg-4"><aside class="panel"><div class="panel-body"><h2 class="h5">Application Summary</h2><p class="job-meta mb-2">Company: NovaTech</p><p class="job-meta mb-2">Role: Junior Software Engineer</p><p class="job-meta mb-2">Applied on: Sample date</p><p class="job-meta mb-0">Status: In progress</p></div></aside></div></div>
-  </div>
+<section class="container py-5">
+    <div class="mb-4">
+        <p class="text-primary fw-semibold mb-1">APPLICATION TRACKING</p>
+        <h2>Application Details</h2>
+        <p class="text-muted">View the current progress of your application.</p>
+    </div>
+
+    <div class="card shadow-sm border-0 p-4 mb-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <small class="text-muted">Job Position</small>
+                <h4>{{ application.job.job_title }}</h4>
+
+                <small class="text-muted">Company</small>
+                <p>{{ application.job.company.company_name }}</p>
+
+                <small class="text-muted">Location</small>
+                <p>{{ application.job.location }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Student</small>
+                <p>{{ application.student.user.get_full_name|default:application.student.user.username }}</p>
+
+                <small class="text-muted">Register Number</small>
+                <p>{{ application.student.register_number }}</p>
+
+                <small class="text-muted">Applied On</small>
+                <p>{{ application.applied_at|date:"d M Y, h:i A" }}</p>
+
+                <small class="text-muted">Current Status</small>
+                <h5>
+                    <span class="badge bg-primary">
+                        {{ application.get_status_display }}
+                    </span>
+                </h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 p-4 mb-4">
+        <h4 class="mb-4">Application Status History</h4>
+
+        {% if application.status_history.all %}
+            <div class="status-timeline">
+                {% for item in application.status_history.all %}
+                    <div class="border-start border-3 ps-3 pb-4 ms-2">
+                        <h6 class="mb-1">{{ item.get_new_status_display }}</h6>
+
+                        {% if item.old_status %}
+                            <small class="text-muted">
+                                Previous status: {{ item.get_old_status_display }}
+                            </small>
+                        {% endif %}
+
+                        <p class="text-muted small mb-1">
+                            {{ item.changed_at|date:"d M Y, h:i A" }}
+                        </p>
+
+                        {% if item.changed_by %}
+                            <small class="text-muted">
+                                Updated by: {{ item.changed_by.get_full_name|default:item.changed_by.username }}
+                            </small>
+                        {% endif %}
+
+                        {% if item.remarks %}
+                            <p class="mt-2 mb-0">{{ item.remarks }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No status history is available yet.</p>
+        {% endif %}
+    </div>
+
+    {% if status_form %}
+    <div class="card shadow-sm border-0 p-4 mb-4">
+        <h4 class="mb-3">Update Application Status</h4>
+
+        <form method="post" action="{% url 'application_update' application.id %}">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">New Status</label>
+                {{ status_form.status }}
+                {{ status_form.status.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Remarks</label>
+                {{ status_form.remarks }}
+                {{ status_form.remarks.errors }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Update Status
+            </button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if placement %}
+    <div class="card shadow-sm border-0 p-4 mb-4">
+        <h4 class="mb-3">Placement Offer</h4>
+
+        <p><strong>Offer Date:</strong> {{ placement.offer_date|date:"d M Y" }}</p>
+        <p><strong>Package:</strong> {{ placement.salary_package }}</p>
+        <p><strong>Offer Status:</strong> {{ placement.get_offer_status_display }}</p>
+
+        {% if offer_form and application.student.user == request.user and placement.offer_status == "Offered" %}
+            <form method="post" action="{% url 'offer_respond' application.id %}">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Your Response</label>
+                    {{ offer_form.offer_status }}
+                    {{ offer_form.offer_status.errors }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Response
+                </button>
+            </form>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+        Back to Dashboard
+    </a>
 </section>
 {% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Placement Records | PlaceMate{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="mb-4">
+        <h2>Placement Records</h2>
+        <p class="text-muted">View student offers and placement outcomes.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <p class="text-muted mb-1">Total Placements</p>
+                <h3>{{ total_placements|default:0 }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <p class="text-muted mb-1">Accepted Offers</p>
+                <h3>{{ accepted_offers|default:0 }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <p class="text-muted mb-1">Pending Offers</p>
+                <h3>{{ pending_offers|default:0 }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm p-3">
+        {% if placements %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Register No.</th>
+                        <th>Company</th>
+                        <th>Job Role</th>
+                        <th>Package</th>
+                        <th>Offer Date</th>
+                        <th>Offer Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for placement in placements %}
+                    <tr>
+                        <td>{{ placement.application.student.user.get_full_name|default:placement.application.student.user.username }}</td>
+                        <td>{{ placement.application.student.register_number }}</td>
+                        <td>{{ placement.application.job.company.company_name }}</td>
+                        <td>{{ placement.application.job.job_title }}</td>
+                        <td>{{ placement.salary_package }}</td>
+                        <td>{{ placement.offer_date|date:"d M Y" }}</td>
+                        <td>{{ placement.get_offer_status_display }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-muted mb-0">No placement records available yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

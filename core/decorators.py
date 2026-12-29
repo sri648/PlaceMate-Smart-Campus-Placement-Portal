@@ -46,3 +46,22 @@ def company_or_admin_required(view_func):
         return view_func(request, *args, **kwargs)
 
     return wrapper
+
+from django.contrib.auth.decorators import user_passes_test
+
+
+def is_officer(user):
+    return (
+        user.is_authenticated
+        and (
+            user.groups.filter(name="officer").exists()
+            or user.is_staff
+        )
+    )
+
+
+def officer_required(view_func):
+    return user_passes_test(
+        is_officer,
+        login_url="login"
+    )(view_func)
